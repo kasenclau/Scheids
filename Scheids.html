@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scheids">
+<meta name="theme-color" content="#0c4a2b">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Scheids</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: helder en sportief, buiten in de zon leesbaar
+   IDEA: wedstrijdbord + notitieboekje van de scheidsrechter
+   PICTURE: grote klok op een stuk gemaaid veld met middenlijn en middencirkel
+   COLOUR and TYPE: veldgroen, krijtwit, kaartgeel en -rood; Barlow Condensed cijfers, Inter tekst
+   LAYOUT: één kolom voor de telefoon: klok, score met knoppen, loopdata, verloop */
+:root{--pitch:#0c4a2b;--pitch2:#11603a;--bg:#f2f5f1;--card:#fff;--ink:#0e1a13;--mut:#56685d;--bd:#dde6df;--yel:#ffd21f;--red:#e3263a;--grn:#21a958}
+@media(prefers-color-scheme:dark){:root{--bg:#07140d;--card:#0f2419;--ink:#eaf3ec;--mut:#9bb3a4;--bd:#1f3a2b;--pitch:#0a3a22;--pitch2:#0e4d2e}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom);-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;border:0;border-radius:12px;min-height:44px;padding:0 14px;background:var(--card);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{opacity:.35}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));background:var(--pitch);color:#fff}
+.top b{font:700 28px/1 'Barlow Condensed',sans-serif}
+.top nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.top button{background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:15px;padding:0 12px}
+main{max-width:640px;margin:0 auto;padding-bottom:40px}
+.pitch{position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,var(--pitch) 0 48px,var(--pitch2) 48px 96px);color:#fff;padding:18px 16px 20px;text-align:center}
+.pitch svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.2);stroke-width:2;pointer-events:none}
+.per{position:relative;font-weight:600;opacity:.92}
+.clock{position:relative;font:700 clamp(84px,27vw,136px)/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.extra{position:relative;min-height:30px;font:700 24px/1.2 'Barlow Condensed',sans-serif;color:var(--yel)}
+.sus{font:600 15px/1.4 Inter,sans-serif;color:#fff;background:rgba(0,0,0,.25);border-radius:10px;padding:6px 10px;margin-top:6px;display:inline-block}
+.ctrl{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.go{background:#fff;color:var(--pitch);font-weight:700;font-size:20px;min-height:62px}
+.go.run{background:var(--yel);color:#1a1500}
+.ghost{background:rgba(255,255,255,.15);color:#fff;font-weight:600;font-size:15px;line-height:1.2}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--bd);border-bottom:1px solid var(--bd)}
+.team{background:var(--card);padding:14px 10px;text-align:center}
+.tn{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc{font:700 76px/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.cc{font-size:13px;color:var(--mut);min-height:20px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.btns.h3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.btns .goal{grid-column:1/-1;background:var(--pitch);color:#fff;font-weight:700;min-height:52px}
+.k{font-weight:700;font-size:15px;padding:0 4px}
+.k.yellow{background:var(--yel);color:#1a1500}.k.red{background:var(--red);color:#fff}.k.green{background:var(--grn);color:#fff}
+.panel{background:var(--card);margin:12px 12px 0;border-radius:16px;padding:14px;border:1px solid var(--bd)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.stats b{display:block;font:700 32px/1.1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mut);line-height:1.2;display:block}
+.zbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--bd);margin:14px 0 8px}
+.zl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.st{font-size:13px;color:var(--mut);margin:6px 0 0}
+h1{font:700 34px/1.05 'Barlow Condensed',sans-serif;margin:14px 12px 0;text-wrap:balance}
+h1+.st{margin:4px 12px 0}
+h2{font-size:17px;margin:0}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.sec{border:1px solid var(--bd);font-size:15px}
+.pri{background:var(--pitch);color:#fff;font-weight:700}
+ol{list-style:none;margin:0;padding:0}
+ol li{display:grid;grid-template-columns:58px 12px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--bd)}
+ol li.pr span:last-child{color:var(--mut)}
+.min{font:700 20px/1 'Barlow Condensed',sans-serif;text-align:right;white-space:nowrap}
+.chip{width:12px;height:16px;border-radius:2px}
+.empty{color:var(--mut);padding:8px 0;display:block}
+dialog{border:0;border-radius:20px;padding:20px;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 40px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:15px}
+input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--ink)}
+#nr{font:700 34px 'Barlow Condensed',sans-serif;text-align:center}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.seg button{border:1px solid var(--bd);font-weight:600}
+.seg button.on{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.acts.pad{margin:14px 12px 0;justify-content:space-between}
+.del{color:var(--red)}
+.hl li{display:block;padding:0;border:0}
+.hl button{display:block;width:100%;text-align:left;padding:12px 14px;margin-top:8px;border:1px solid var(--bd);line-height:1.35}
+.hl .hd{font-size:13px;color:var(--mut);display:block}
+.hl .hk{font-size:14px;color:var(--mut);display:block}
+.pt{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--bd);font-variant-numeric:tabular-nums}
+.pt span:last-child{white-space:nowrap}
+.route{display:block;width:100%;height:auto;background:var(--pitch);border-radius:12px;margin-top:8px}
+.route polyline{fill:none;stroke:var(--yel);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;opacity:.85}
+.hero{padding:34px 18px 30px;text-align:left}
+.hero h2{position:relative;font:700 44px/1.02 'Barlow Condensed',sans-serif;margin:0 0 8px}
+.hero p{position:relative;margin:0 0 18px;max-width:34em;opacity:.92}
+.hero .go{position:relative;width:100%}
+.tips li{display:block;padding:8px 0 8px 18px;position:relative;font-size:15px;grid-template-columns:none}
+.tips li::before{content:'';position:absolute;left:0;top:16px;width:8px;height:8px;border-radius:2px;background:var(--yel)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1}
+textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);resize:vertical}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--ink)}
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--bd);font-size:14px;padding:0 12px;min-height:40px;font-weight:600}
+.chips button.on{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.chk{display:flex;gap:10px;align-items:center;margin-top:16px}
+.chk input{width:24px;height:24px;min-height:24px;flex:none;accent-color:var(--pitch)}
+.lh .two{display:flex;gap:6px}
+h3{font-size:15px;margin:16px 0 6px}
+.bars .br{display:grid;grid-template-columns:62px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:13px;padding:3px 0}
+.br i{display:block;height:12px;border-radius:6px;background:var(--pitch2)}
+.br b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+#season .stats{margin-top:12px}
+.pitch.flash{animation:fl .5s steps(2) 12}
+@keyframes fl{50%{background:var(--yel);color:#1a1500}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.pitch.flash{animation:none;outline:6px solid var(--yel);outline-offset:-6px}button:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><b>Scheids</b><nav><button id="bMatch" hidden>Wedstrijd</button><button id="bHist">Historie</button><button id="bNew">Nieuw</button></nav></header>
+
+<main id="v-empty" hidden>
+  <section class="pitch hero">
+    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="200" y1="0" x2="200" y2="220"/><circle cx="200" cy="110" r="52"/></svg>
+    <h2>Klaar om te fluiten?</h2>
+    <p>Klok, score, kaarten en je eigen loopdata in één scherm. Alles blijft op deze telefoon bewaard.</p>
+    <button class="go" id="bStart">Nieuwe wedstrijd</button>
+  </section>
+  <section class="panel"><h2>Zo werkt het het best</h2><ol class="tips">
+    <li>Zet de app op je beginscherm via Deel → Zet op beginscherm, en open hem daarvandaan.</li>
+    <li>Sta locatie toe. GPS meet alleen zolang de app open is en het scherm aan staat; de app houdt het scherm zelf wakker.</li>
+    <li>Vergrendel de telefoon tijdens de wedstrijd niet. Zet hem in een sportband of strakke zak.</li>
+    <li>Draag je je Apple Watch? Start bij de aftrap daar een training met intervallen of een timer: die tikt op je pols als de tijd om is.</li>
+    <li>Zet de stille modus uit als je een piep wilt horen aan het einde van de speeltijd.</li>
+    <li>Maak af en toe een back-up via Historie → Exporteren.</li>
+  </ol></section>
+</main>
+
+<main id="v-match" hidden>
+  <section class="pitch">
+    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="200" y1="0" x2="200" y2="220"/><circle cx="200" cy="110" r="52"/><circle cx="200" cy="110" r="3"/></svg>
+    <div class="per" id="per"></div>
+    <div class="clock" id="clock">00:00</div>
+    <div class="extra" id="extra"></div>
+    <div class="ctrl"><button id="bGo" class="go">Aftrap</button><button id="bEnd" class="ghost">Einde</button></div>
+  </section>
+  <section class="score" id="score"></section>
+  <section class="panel" id="gps"></section>
+  <section class="panel"><div class="lh"><h2>Verloop</h2><div class="two"><button class="sec" id="bNote">Notitie</button><button class="sec" id="bUndo">Ongedaan</button></div></div><ol id="ev"></ol></section>
+</main>
+
+<main id="v-hist" hidden>
+  <h1>Historie</h1><p class="st" id="hsum"></p>
+  <div class="panel" id="season" hidden></div>
+  <div class="panel"><ol class="hl" id="hlist"></ol></div>
+  <div class="panel"><h2>Back-up</h2><p class="st">Gegevens staan alleen op deze telefoon. Exporteer ze af en toe naar Bestanden of iCloud, of zet ze over naar een andere telefoon.</p>
+    <div class="acts"><button class="sec" id="bImp">Importeren</button><button class="pri" id="bExp">Exporteren</button></div>
+    <input type="file" id="fImp" accept="application/json,.json" hidden></div>
+</main>
+
+<main id="v-det" hidden></main>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='scheids.current',HKEY='scheids.history',PKEY='scheids.prefs';
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Opslaan mislukt: geheugen vol?');return false}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const fmtDate=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const mmss=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000);return `${pad(Math.floor(s/60))}:${pad(s%60)}`};
+const km=m=>(m/1000).toFixed(2).replace('.',',');
+const n1=v=>(+v||0).toFixed(1).replace('.',',');
+const PRE={voetbal:[['JO13',2,30],['JO13 div 1-2',2,35],['Senioren',2,45]],hockey:[['2×25',2,25],['2×30',2,30],['2×35',2,35],['4×15',4,15]]};
+const CARD={note:'Notitie',goal:'Doelpunt',green:'Groene kaart',yellow:'Gele kaart',red:'Rode kaart'};
+const CN={green:'Groen',yellow:'Geel',red:'Rood'};
+const COL={note:'#7c8da3',goal:'var(--pitch)',green:'var(--grn)',yellow:'var(--yel)',red:'var(--red)'};
+const ZN=[['Wandelen','<7 km/u','#9fb8a8'],['Joggen','7–14','#4fae7a'],['Lopen','14–20','#f2b705'],['Sprint','>20','#e3263a']];
+
+let prefs=load(PKEY,{ref:'',sport:'voetbal',periods:2,min:30,gps:true,fsus:0});
+let seasonSel=null,sportSel='alles';
+const dist=m=>m.w&&m.w.km>0?m.w.km*1000:m.g.dist;
+const seasonOf=d=>{const [y,mo]=String(d).split('-').map(Number);return mo>=8?`${y}/${String(y+1).slice(2)}`:`${y-1}/${String(y).slice(2)}`};
+let S=load(KEY,null),hist=load(HKEY,[]);
+let view='match',watch=null,last=null,ema=null,cur=0,lastAcc=0,gpsAcc=null,gpsErr='',lock=null,inSpr=false,dirty=false,lastSave=0,ac=null,hiddenAt=0;
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function persist(){if(S)store(KEY,S);dirty=false;lastSave=Date.now()}
+const pname=(n,m=S)=>m.periods==2?`${n}e helft`:m.periods==4?`${n}e kwart`:`${n}e periode`;
+const elapsed=()=>S.acc+(S.state==='run'?Date.now()-S.runFrom:0);
+const gameMs=()=>S.perTimes.reduce((a,b)=>a+b,0)+(['run','pause','ready'].includes(S.state)?elapsed():0);
+function minute(){const base=(S.per-1)*S.min,m=Math.floor(elapsed()/60000)+1;return m>S.min?`${base+S.min}+${m-S.min}'`:`${base+m}'`}
+const teamN=(t,m=S)=>t?m.away:m.home;
+function evText(e,m=S){if(e.type==='per')return e.txt;if(e.type==='note')return `Notitie${e.team==null?'':' '+teamN(e.team,m)}: ${e.txt}`;return `${CARD[e.type]} ${teamN(e.team,m)}${e.nr?' #'+e.nr:''}${e.sus?` · ${e.sus} min`:''}`}
+const row=(e,m)=>`<li class="${e.type==='per'?'pr':''}"><span class="min">${esc(e.m)}</span><i class="chip" style="background:${e.type==='per'?'transparent':COL[e.type]}"></i><span>${esc(evText(e,m))}</span></li>`;
+
+function show(v){view=v;if(v==='match'&&!S)v='empty';['match','empty','hist','det'].forEach(k=>$('#v-'+k).hidden=k!==v);$('#bMatch').hidden=!S||v==='match';window.scrollTo(0,0);if(v==='match')render();if(v==='hist')renderHist()}
+
+/* ---------- wedstrijd ---------- */
+function newMatch(c){S={id:Date.now(),date:today(),ref:c.ref,sport:c.sport,home:c.home||'Thuis',away:c.away||'Uit',periods:c.periods,min:c.min,gps:c.gps,per:1,state:'ready',runFrom:0,acc:0,perTimes:[],score:[0,0],ev:[],beeped:false,g:{dist:0,per:[],z:[0,0,0,0],max:0,mov:0,spr:0,pts:[]}};persist();show('match')}
+function go(){audioInit();wake();
+  if(S.state==='end'){finish();return}
+  if(S.state==='run'){S.acc=elapsed();S.state='pause'}
+  else{if(S.state==='break'){S.per++;S.acc=0;S.beeped=false}
+    if(S.state!=='pause')S.ev.push({type:'per',txt:`Start ${pname(S.per)}`,m:minute(),per:S.per});
+    S.runFrom=Date.now();S.state='run';last=null;if(S.gps!==false)gpsStart()}
+  persist();render()}
+function endPer(){if(S.state!=='run'&&S.state!=='pause')return;if(!confirm(`${pname(S.per)} beëindigen?`))return;
+  S.acc=elapsed();S.perTimes.push(S.acc);S.ev.push({type:'per',txt:`Einde ${pname(S.per)}`,m:minute(),per:S.per});
+  S.state=S.per<S.periods?'break':'end';last=null;persist();render();if(S.state==='end')toast('Laatste fluitsignaal. Tik op Wedstrijd opslaan.')}
+function finish(quiet){gpsStop();relLock();const m=S;m.state='done';m.end=Date.now();hist.unshift(m);
+  if(!store(HKEY,hist)){hist.shift();m.state='end';return false}
+  try{localStorage.removeItem(KEY)}catch(e){}S=null;if(!quiet){openDet(m.id);toast('Wedstrijd opgeslagen')}return true}
+
+function sheet(html,onOk,ok='Opslaan'){const d=$('#dlg');d.innerHTML=`<form>${html}<div class="acts"><button type="button" class="sec" data-x>Annuleren</button><button class="pri">${ok}</button></div></form>`;
+  const f=d.querySelector('form');d.querySelector('[data-x]').onclick=()=>d.close();
+  f.onsubmit=e=>{e.preventDefault();if(onOk(f)!==false)d.close()};
+  d.querySelectorAll('.seg').forEach(sg=>sg.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sg.dispatchEvent(new CustomEvent('pick',{detail:b.dataset.v}))}));
+  d.showModal();return d}
+function addEv(type,t){const hk=S.sport==='hockey';
+  const fy=!hk&&type==='yellow',def=+prefs.fsus||0;
+  const x=fy?`<label>Tijdstraf</label><div class="seg s3" id="susSeg">${[0,5,10].map(v=>`<button type="button" data-v="${v}" class="${v===def?'on':''}">${v?v+' min':'Geen'}</button>`).join('')}</div>`:hk&&type==='yellow'?`<label>Tijdstraf</label><div class="seg" id="susSeg"><button type="button" class="on" data-v="5">5 min</button><button type="button" data-v="10">10 min</button></div>`:hk&&type==='green'?'<p class="st">Groene kaart: 2 minuten tijdstraf.</p>':'';
+  const d=sheet(`<h2>${CARD[type]} · ${esc(teamN(t))}</h2><label for="nr">Rugnummer (optioneel)</label><input id="nr" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off">${x}<p class="st">Minuut ${esc(minute())}</p>`,f=>{
+    const nr=f.querySelector('#nr').value.replace(/\D/g,'').slice(0,3);
+    const e={type,team:t,nr,m:minute(),per:S.per,ts:Date.now()};
+    if(type==='goal')S.score[t]++;
+    if(fy){const v=+(f.querySelector('#susSeg .on')?.dataset.v||0);prefs.fsus=v;store(PKEY,prefs);if(v){e.sus=v;e.susEnd=gameMs()+v*60000}}
+    if(hk&&(type==='green'||type==='yellow')){e.sus=type==='green'?2:+(f.querySelector('#susSeg .on')?.dataset.v||5);e.susEnd=gameMs()+e.sus*60000}
+    S.ev.push(e);persist();render()});
+  setTimeout(()=>d.querySelector('#nr')?.focus(),60)}
+function addNote(m,live){const d=sheet(`<h2>Notitie</h2><div class="seg s3" id="nSeg"><button type="button" class="on" data-v="">Algemeen</button><button type="button" data-v="0">${esc(m.home)}</button><button type="button" data-v="1">${esc(m.away)}</button></div><label for="nT">Tekst</label><textarea id="nT" rows="4" maxlength="500" placeholder="Bijv. blessure #7, veld nat, opmerking voor het wedstrijdformulier"></textarea>${live?`<p class="st">Minuut ${esc(minute())}</p>`:''}`,f=>{
+    const txt=f.querySelector('#nT').value.trim();if(!txt){toast('Typ eerst een notitie');return false}
+    const v=f.querySelector('#nSeg .on').dataset.v;m.ev.push({type:'note',txt,team:v===''?null:+v,m:live?minute():'na',per:live?S.per:0,ts:Date.now()});
+    if(live){persist();render()}else{store(HKEY,hist);openDet(m.id)}});
+  setTimeout(()=>d.querySelector('#nT').focus(),60)}
+function undo(){for(let i=S.ev.length-1;i>=0;i--){const e=S.ev[i];if(e.type==='per')continue;
+  if(!confirm(`${evText(e)} (${e.m}) verwijderen?`))return;S.ev.splice(i,1);if(e.type==='goal')S.score[e.team]=Math.max(0,S.score[e.team]-1);persist();render();return}
+  toast('Niets om ongedaan te maken')}
+
+function render(){if(!S||view!=='match')return;const hk=S.sport==='hockey';
+  $('#per').textContent=S.state==='break'?`Rust na ${pname(S.per)}`:S.state==='end'?'Afgelopen':`${pname(S.per)} · ${S.min} min${S.state==='pause'?' · klok stil':''}`;
+  const g=$('#bGo');g.textContent={ready:'Aftrap',run:'Klok stil',pause:'Hervat',break:`Start ${pname(S.per+1)}`,end:'Wedstrijd opslaan'}[S.state];g.classList.toggle('run',S.state==='run');
+  const b=$('#bEnd');b.textContent=`Einde ${pname(S.per)}`;b.disabled=!(S.state==='run'||S.state==='pause');b.hidden=S.state==='end';
+  const cards=hk?['green','yellow','red']:['yellow','red'];
+  $('#score').innerHTML=[0,1].map(t=>{const cnt=cards.map(c=>{const n=S.ev.filter(e=>e.team===t&&e.type===c).length;return n?`${n} ${CN[c].toLowerCase()}`:''}).filter(Boolean).join(' · ');
+    return `<div class="team"><div class="tn">${esc(teamN(t))}</div><div class="sc">${S.score[t]}</div><div class="cc">${cnt||'&nbsp;'}</div><div class="btns${hk?' h3':''}"><button class="goal" data-a="goal" data-t="${t}">Doelpunt</button>${cards.map(c=>`<button class="k ${c}" data-a="${c}" data-t="${t}">${CN[c]}</button>`).join('')}</div></div>`}).join('');
+  $('#ev').innerHTML=S.ev.length?S.ev.slice().reverse().map(e=>row(e,S)).join(''):'<li class="empty">Nog niets genoteerd. Tik op Aftrap om te beginnen.</li>';
+  renderGps();tick()}
+function tick(){if(!S)return;if(Date.now()-lastAcc>4000)cur=0;
+  if(view==='match'){const el=elapsed(),lim=S.min*60000,over=el-lim;
+    $('#clock').textContent=mmss(Math.min(el,lim));
+    let x=over>0?`+${mmss(over)} extra tijd`:'';
+    if(S.state==='run'&&over>=0&&!S.beeped){S.beeped=true;beep();dirty=true;const pc=$('#v-match .pitch');pc.classList.add('flash');setTimeout(()=>pc.classList.remove('flash'),6000)}
+    {const gm=gameMs(),sus=S.ev.filter(e=>e.sus&&e.susEnd>gm);if(sus.length)x+=`<div class="sus">Tijdstraf: ${sus.map(e=>`${esc(teamN(e.team))}${e.nr?' #'+esc(e.nr):''} nog ${mmss(e.susEnd-gm)}`).join(' · ')}</div>`}
+    $('#extra').innerHTML=x;const n=$('#gNow');if(n)n.textContent=n1(cur)}
+  if(dirty&&Date.now()-lastSave>4000)persist()}
+
+/* ---------- GPS ---------- */
+function hav(a,b){const R=6371000,r=Math.PI/180,dl=(b.la-a.la)*r,dn=(b.lo-a.lo)*r,h=Math.sin(dl/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function gpsStart(){if(watch!==null)return;if(!navigator.geolocation){gpsErr='GPS niet beschikbaar';status();return}
+  gpsErr='';watch=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000});status()}
+function gpsStop(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;last=null;ema=null;cur=0}
+function onErr(e){gpsErr=e.code===1?'Geen toestemming voor locatie':'GPS-signaal zoeken…';if(e.code===1){toast('Sta locatie toe: Instellingen → Privacy → Locatievoorzieningen → Safari-websites');gpsStop()}status()}
+function onPos(p){const c=p.coords;gpsAcc=c.accuracy;gpsErr='';
+  if(!S||S.state!=='run'){last=null;status();return}
+  if(c.accuracy>35){status();return}
+  const pt={la:c.latitude,lo:c.longitude,t:p.timestamp};
+  if(!last){last=pt;status();return}
+  const dt=(pt.t-last.t)/1000;if(dt<=0)return;
+  const d=hav(last,pt);
+  if(dt>20){last=pt;return}
+  if(d/dt>11){if(dt>5)last=pt;return}
+  if(d<Math.max(3,c.accuracy*.5)&&dt<6)return;
+  const v=(c.speed!=null&&c.speed>=0)?c.speed:d/dt;
+  ema=ema==null?v:ema*.6+v*.4;const kmh=ema*3.6,g=S.g;
+  g.dist+=d;g.per[S.per-1]=(g.per[S.per-1]||0)+d;g.z[kmh<7?0:kmh<14?1:kmh<20?2:3]+=d;
+  if(kmh>g.max)g.max=kmh;if(kmh>=7)g.mov+=dt*1000;
+  if(kmh>=20&&!inSpr){inSpr=true;g.spr++}else if(kmh<15)inSpr=false;
+  g.pts.push([+pt.la.toFixed(6),+pt.lo.toFixed(6)]);
+  last=pt;cur=kmh;lastAcc=Date.now();dirty=true;if(view==='match')renderGps()}
+function zones(g,pct){const tot=g.z.reduce((a,b)=>a+b,0)||1;
+  return `<div class="zbar">${g.z.map((v,i)=>`<i style="width:${(v/tot*100).toFixed(1)}%;background:${ZN[i][2]}"></i>`).join('')}</div><div class="zl">${ZN.map((z,i)=>`<span><i class="dot" style="background:${z[2]}"></i>${z[0]} ${z[1]}: ${km(g.z[i])} km${pct?` (${Math.round(g.z[i]/tot*100)}%)`:''}</span>`).join('')}</div>`}
+function renderGps(){const g=S.g;if(S.gps===false){$('#gps').innerHTML='<div class="lh"><h2>Loopdata</h2></div><p class="st">Je meet deze wedstrijd met je Apple Watch. Vul na afloop de afstand en hartslag in bij Historie.</p>';return}
+  $('#gps').innerHTML=`<div class="lh"><h2>Loopdata</h2><span class="st" id="gSt"></span></div>
+  <div class="stats"><div><b>${km(g.dist)}</b><span>km</span></div><div><b id="gNow">${n1(cur)}</b><span>km/u nu</span></div><div><b>${n1(g.max)}</b><span>km/u max</span></div><div><b>${g.spr}</b><span>sprints</span></div></div>${zones(g)}`;status()}
+function status(){const e=$('#gSt');if(!e)return;
+  let t=gpsErr||(watch===null?'GPS start bij aftrap':gpsAcc==null?'GPS zoeken…':`GPS ±${Math.round(gpsAcc)} m`);
+  if(lock)t+=' · scherm blijft aan';e.textContent=t}
+
+/* ---------- scherm aan + geluid ---------- */
+async function wake(){try{if('wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null;status()})}}catch(e){}status()}
+function relLock(){try{lock&&lock.release()}catch(e){}lock=null}
+function audioInit(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+function beep(){try{if(!ac)return;const t=ac.currentTime;for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1760;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,t+i*.35);g.gain.exponentialRampToValueAtTime(.001,t+i*.35+.25);o.start(t+i*.35);o.stop(t+i*.35+.3)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){hiddenAt=Date.now();persist();return}
+  if(S&&S.state!=='ready'){wake();last=null;if(watch===null&&S.gps!==false)gpsStart();if(S.state==='run'&&hiddenAt&&Date.now()-hiddenAt>10000)toast('Let op: GPS meet niet als de app op de achtergrond staat');}
+  hiddenAt=0;tick()});
+
+/* ---------- historie ---------- */
+function renderHist(){renderSeason();const tot=hist.reduce((a,m)=>a+dist(m),0);
+  $('#hsum').textContent=hist.length?`${hist.length} wedstrijd${hist.length>1?'en':''} · ${km(tot)} km totaal · gemiddeld ${km(tot/hist.length)} km`:'';
+  $('#hlist').innerHTML=hist.length?hist.map(m=>`<li><button data-id="${m.id}"><span class="hd">${esc(fmtDate(m.date))} · ${m.sport==='hockey'?'Hockey':'Voetbal'}</span><b>${esc(m.home)} ${m.score[0]} – ${m.score[1]} ${esc(m.away)}</b><span class="hk">${km(dist(m))} km${m.w&&m.w.km>0?' (Watch)':''}${m.g.max?` · max ${n1(m.g.max)} km/u`:''}${m.w&&m.w.hr?` · ${m.w.hr} bpm`:''}</span></button></li>`).join(''):'<li class="empty">Nog geen wedstrijden opgeslagen. Na het laatste fluitsignaal komt de wedstrijd hier te staan.</li>'}
+function renderSeason(){const box=$('#season');if(!hist.length){box.hidden=true;return}box.hidden=false;
+  const seasons=[...new Set(hist.map(m=>seasonOf(m.date)))];if(!seasons.includes(seasonSel))seasonSel=seasons[0];
+  const ms=hist.filter(m=>seasonOf(m.date)===seasonSel&&(sportSel==='alles'||m.sport===sportSel)),n=ms.length;
+  const tot=ms.reduce((a,m)=>a+dist(m),0),cnt=t=>ms.reduce((a,m)=>a+m.ev.filter(e=>e.type===t).length,0),goals=cnt('goal'),spr=ms.reduce((a,m)=>a+m.g.spr,0);
+  const top=ms.reduce((b,m)=>m.g.max>0&&(!b||m.g.max>b.g.max)?m:b,null),hr=ms.filter(m=>m.w&&m.w.hr>0),avgHr=hr.length?Math.round(hr.reduce((a,m)=>a+m.w.hr,0)/hr.length):0;
+  const maxD=Math.max(1,...ms.map(dist)),sd=d=>{const [y,mo,da]=String(d).split('-').map(Number);return `${da}-${mo}`};
+  box.innerHTML=`<div class="lh"><h2>Seizoen ${esc(seasonSel)}</h2>${seasons.length>1?`<select id="sSel" aria-label="Seizoen">${seasons.map(s=>`<option ${s===seasonSel?'selected':''}>${esc(s)}</option>`).join('')}</select>`:''}</div>
+  <div class="seg s3" id="spF">${['alles','voetbal','hockey'].map(s=>`<button type="button" data-v="${s}" class="${s===sportSel?'on':''}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
+  ${n?`<div class="stats"><div><b>${n}</b><span>wedstrijden</span></div><div><b>${km(tot).replace(/,\d\d$/,m=>m.slice(0,2))}</b><span>km totaal</span></div><div><b>${km(tot/n)}</b><span>km gemiddeld</span></div><div><b>${top?n1(top.g.max):'–'}</b><span>km/u snelst</span></div></div>
+  <div class="pt"><span>Doelpunten</span><span>${goals} · ${n1(goals/n)} per wedstrijd</span></div>
+  <div class="pt"><span>Kaarten</span><span>${cnt('green')} groen · ${cnt('yellow')} geel · ${cnt('red')} rood</span></div>
+  <div class="pt"><span>Sprints</span><span>${spr} · ${n1(spr/n)} per wedstrijd</span></div>
+  ${avgHr?`<div class="pt"><span>Gem. hartslag (Watch)</span><span>${avgHr} bpm</span></div>`:''}
+  ${top?`<div class="pt"><span>Snelste sprint</span><span>${esc(fmtDate(top.date))}</span></div>`:''}
+  <h3>Kilometers per wedstrijd</h3><div class="bars">${ms.slice().reverse().map(m=>`<div class="br"><span>${sd(m.date)} ${m.sport==='hockey'?'H':'V'}</span><i style="width:${(dist(m)/maxD*100).toFixed(1)}%"></i><b>${km(dist(m))}</b></div>`).join('')}</div>`:'<p class="empty">Geen wedstrijden in deze selectie.</p>'}`;
+  const ss=$('#sSel');if(ss)ss.onchange=()=>{seasonSel=ss.value;renderSeason()};
+  $('#spF').onclick=e=>{const b=e.target.closest('button');if(b){sportSel=b.dataset.v;renderSeason()}}}
+function route(p){if(!p||p.length<3)return '<p class="empty">Geen route vastgelegd.</p>';
+  const la0=p[0][0],lo0=p[0][1],c=Math.cos(la0*Math.PI/180),xy=p.map(([a,o])=>[(o-lo0)*c*111320,-(a-la0)*110540]);
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;for(const[x,y]of xy){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const w=Math.max(x1-x0,1),h=Math.max(y1-y0,1),W=320,H=Math.round(Math.min(320,Math.max(160,W*h/w))),s=Math.min((W-24)/w,(H-24)/h),ox=(W-w*s)/2,oy=(H-h*s)/2;
+  return `<svg class="route" viewBox="0 0 ${W} ${H}" role="img" aria-label="Looproute"><polyline points="${xy.map(([x,y])=>`${(ox+(x-x0)*s).toFixed(1)},${(oy+(y-y0)*s).toFixed(1)}`).join(' ')}"/></svg><p class="st">Bereik ongeveer ${Math.round(w)} × ${Math.round(h)} m</p>`}
+function openDet(id){const m=hist.find(x=>x.id==id);if(!m)return;const g=m.g,avg=g.mov?g.dist/(g.mov/1000)*3.6:0,w=m.w||{},wk=w.km>0,dc=v=>v?String(v).replace('.',','):'';
+  $('#v-det').innerHTML=`<div class="acts pad"><button class="sec" id="bBack">← Historie</button></div>
+  <h1>${esc(m.home)} ${m.score[0]} – ${m.score[1]} ${esc(m.away)}</h1><p class="st">${esc(fmtDate(m.date))} · ${m.sport==='hockey'?'Hockey':'Voetbal'} · ${m.periods}×${m.min} min${m.ref?' · scheidsrechter '+esc(m.ref):''}</p>
+  <div class="panel"><div class="stats"><div><b>${km(dist(m))}</b><span>km${wk?' (Watch)':''}</span></div>${w.hr?`<div><b>${w.hr}</b><span>gem. bpm</span></div>`:`<div><b>${n1(avg)}</b><span>km/u gem. in beweging</span></div>`}<div><b>${n1(g.max)}</b><span>km/u max</span></div><div><b>${g.spr}</b><span>sprints</span></div></div></div>
+  <div class="panel"><h2>Apple Watch</h2><p class="st">Neem de gegevens over uit de Fitness-app. De afstand van de Watch telt dan mee in je seizoen.</p>
+  <form id="wForm"><div class="row2"><div><label for="wK">Afstand (km)</label><input id="wK" inputmode="decimal" value="${dc(w.km)}" placeholder="bijv. 6,4"></div><div><label for="wC">Actieve kcal</label><input id="wC" inputmode="numeric" value="${dc(w.kcal)}"></div></div>
+  <div class="row2"><div><label for="wH">Gem. hartslag</label><input id="wH" inputmode="numeric" value="${dc(w.hr)}"></div><div><label for="wX">Max. hartslag</label><input id="wX" inputmode="numeric" value="${dc(w.hrmax)}"></div></div>
+  <div class="acts"><button class="pri">Watch-gegevens opslaan</button></div></form></div>
+  <div class="panel"><h2>Per periode</h2>${m.perTimes.map((t,i)=>`<div class="pt"><span>${pname(i+1,m)}</span><span>${km(g.per[i]||0)} km · ${mmss(t)} gespeeld</span></div>`).join('')||'<p class="empty">Geen periodes gespeeld.</p>'}</div>
+  <div class="panel"><h2>Intensiteit</h2>${zones(g,true)}</div>
+  <div class="panel"><h2>Looproute</h2>${route(g.pts)}</div>
+  <div class="panel"><div class="lh"><h2>Verloop</h2><button class="sec" id="bDNote">Notitie toevoegen</button></div><ol>${m.ev.map(e=>row(e,m)).join('')||'<li class="empty">Geen gebeurtenissen.</li>'}</ol></div>
+  <div class="acts pad"><button class="sec del" id="bDel">Verwijderen</button><button class="pri" id="bCopy">Kopieer verslag</button></div>`;
+  $('#bBack').onclick=()=>show('hist');$('#bDNote').onclick=()=>addNote(m,false);
+  $('#wForm').onsubmit=e=>{e.preventDefault();const num=(id,dec)=>{const v=parseFloat($(id).value.replace(',','.'));return v>0&&v<1000?(dec?Math.round(v*100)/100:Math.round(v)):0};
+    m.w={km:num('#wK',1),kcal:num('#wC'),hr:num('#wH'),hrmax:num('#wX')};store(HKEY,hist);openDet(m.id);toast('Watch-gegevens opgeslagen')};
+  $('#bDel').onclick=()=>{if(!confirm('Deze wedstrijd definitief verwijderen?'))return;hist=hist.filter(x=>x.id!==m.id);store(HKEY,hist);show('hist')};
+  $('#bCopy').onclick=async()=>{const txt=[`${m.home} ${m.score[0]}-${m.score[1]} ${m.away}`,`${fmtDate(m.date)} · ${m.sport} · ${m.periods}x${m.min} min${m.ref?' · scheidsrechter '+m.ref:''}`,'',...m.ev.filter(e=>e.type!=='per').map(e=>`${e.m} ${evText(e,m)}`),'',`Gelopen: ${km(dist(m))} km${g.max?` · max ${n1(g.max)} km/u · ${g.spr} sprints`:''}${w.hr?` · gem. hartslag ${w.hr}`:''}`].join('\n');
+    try{await navigator.clipboard.writeText(txt);toast('Verslag gekopieerd')}catch(e){toast('Kopiëren lukte niet')}};
+  show('det')}
+async function exportData(){const name=`scheids-backup-${today()}.json`,blob=new Blob([JSON.stringify({app:'scheids',v:1,hist})],{type:'application/json'});
+  try{const file=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove()}
+async function importData(f){try{const d=JSON.parse(await f.text());const list=Array.isArray(d)?d:d.hist;if(!Array.isArray(list))throw 0;
+  const ids=new Set(hist.map(m=>m.id));let n=0;for(const m of list)if(m&&m.id&&m.g&&Array.isArray(m.score)&&!ids.has(m.id)){hist.push(m);n++}
+  hist.sort((a,b)=>b.id-a.id);store(HKEY,hist);renderHist();toast(`${n} wedstrijd${n===1?'':'en'} toegevoegd`)}catch(e){toast('Dit is geen geldig back-upbestand')}}
+
+/* ---------- nieuwe wedstrijd ---------- */
+function openNew(){if(S&&S.state!=='ready'){if(!confirm('Er loopt nog een wedstrijd. Die opslaan in de historie en een nieuwe beginnen?'))return;if(!finish(true))return}
+  const p=prefs;const d=sheet(`<h2>Nieuwe wedstrijd</h2><label>Sport</label><div class="seg" id="spSeg"><button type="button" data-v="voetbal" class="${p.sport!=='hockey'?'on':''}">Voetbal</button><button type="button" data-v="hockey" class="${p.sport==='hockey'?'on':''}">Hockey</button></div>
+    <div class="row2"><div><label for="fH">Thuis</label><input id="fH" placeholder="Thuisploeg" autocomplete="off"></div><div><label for="fA">Uit</label><input id="fA" placeholder="Uitploeg" autocomplete="off"></div></div>
+    <label>Speeltijd</label><div class="chips" id="pre"></div>
+    <div class="row2"><div><label for="fP">Perioden</label><input id="fP" type="number" inputmode="numeric" min="1" max="8" value="${+p.periods||2}"></div><div><label for="fM">Minuten per periode</label><input id="fM" type="number" inputmode="numeric" min="1" max="90" value="${+p.min||30}"></div></div>
+    <label for="fR">Scheidsrechter</label><input id="fR" value="${esc(p.ref)}" placeholder="Je naam" autocomplete="name">
+    <label class="chk"><input type="checkbox" id="fG" ${p.gps!==false?'checked':''}> Loopdata meten met iPhone-GPS</label>
+    <p class="st">Meet je met een training op je Apple Watch? Zet dit dan uit en vul de Watch-gegevens na afloop in bij Historie.</p>`,f=>{
+    const sport=f.querySelector('#spSeg .on')?.dataset.v||'voetbal',clamp=(v,a,b,dft)=>Math.min(b,Math.max(a,Math.round(+v)||dft));
+    const c={sport,home:f.querySelector('#fH').value.trim().slice(0,30),away:f.querySelector('#fA').value.trim().slice(0,30),periods:clamp(f.querySelector('#fP').value,1,8,2),min:clamp(f.querySelector('#fM').value,1,90,45),ref:f.querySelector('#fR').value.trim().slice(0,40),gps:f.querySelector('#fG').checked};
+    prefs={...prefs,ref:c.ref,sport,periods:c.periods,min:c.min,gps:c.gps};store(PKEY,prefs);newMatch(c)},'Klaar voor aftrap');
+  const fP=d.querySelector('#fP'),fM=d.querySelector('#fM'),pre=d.querySelector('#pre');
+  const mark=()=>pre.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p==fP.value&&b.dataset.m==fM.value));
+  const chips=(sp,first)=>{pre.innerHTML=PRE[sp].map(([l,a,b])=>`<button type="button" data-p="${a}" data-m="${b}">${esc(l)}${l.includes('×')?'':` · ${a}×${b}`}</button>`).join('');if(first){fP.value=PRE[sp][0][1];fM.value=PRE[sp][0][2]}mark()};
+  pre.onclick=e=>{const b=e.target.closest('button');if(!b)return;fP.value=b.dataset.p;fM.value=b.dataset.m;mark()};
+  fP.oninput=fM.oninput=mark;chips(p.sport==='hockey'?'hockey':'voetbal',false);
+  d.querySelector('#spSeg').addEventListener('pick',e=>chips(e.detail,true))}
+
+/* ---------- koppelingen ---------- */
+$('#bGo').onclick=go;$('#bEnd').onclick=endPer;$('#bUndo').onclick=undo;$('#bNote').onclick=()=>S&&addNote(S,true);
+$('#score').onclick=e=>{const b=e.target.closest('button[data-a]');if(b&&S&&S.state!=='end')addEv(b.dataset.a,+b.dataset.t)};
+$('#bNew').onclick=openNew;$('#bStart').onclick=openNew;$('#bHist').onclick=()=>show('hist');$('#bMatch').onclick=()=>show('match');
+$('#hlist').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)openDet(+b.dataset.id)};
+$('#bExp').onclick=exportData;$('#bImp').onclick=()=>$('#fImp').click();$('#fImp').onchange=e=>{const f=e.target.files[0];if(f)importData(f);e.target.value=''};
+window.addEventListener('pagehide',persist);
+setInterval(tick,250);
+show('match');
+if(S&&['run','pause','break'].includes(S.state)){if(S.gps!==false)gpsStart();wake()}
+}
+</script>
+</body>
+</html>
